@@ -25,10 +25,7 @@ I am highly dedicated to continuous algorithmic optimization and competitive pro
 
 ### 📊 GitHub Analytics
 
-<a href="https://github.com/Code-with-Prabhjot">
-  <img src="https://streak-stats.demolab.com?user=Code-with-Prabhjot&theme=tokyonight&hide_border=true" alt="Prabhjot's GitHub Stats" />
-</a>
-<br/>
+[![Prabhjot's GitHub Stats](https://streak-stats.demolab.com?user=Code-with-Prabhjot&theme=tokyonight&hide_border=true)](https://github.com/Code-with-Prabhjot)
 
 ### 📫 Let's Connect (and talk code)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prabhjot-singh-88a683366)
