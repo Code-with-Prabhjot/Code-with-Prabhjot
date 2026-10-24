@@ -13,7 +13,7 @@ I am a Computer Science student at RV College of Engineering (RVCE), driven by a
 
 ### 🧠 Problem Solving & DSA
 I am highly dedicated to continuous algorithmic optimization and competitive programming. 
-- **LeetCode:** 440+ problems solved with a 190+ day active coding streak.
+- **LeetCode:** 490+ problems solved with a 250+ day active coding streak.
 - **Focus Areas:** Advanced data structures, optimized time/space complexity, and practical OOP implementation in C++.
 - **Community:** Active member of the Coding Club at RVCE.
 
