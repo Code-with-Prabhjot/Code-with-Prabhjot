@@ -11,6 +11,7 @@ import html
 import json
 import os
 from pathlib import Path
+import re
 import urllib.error
 import urllib.request
 
@@ -20,14 +21,15 @@ OUTPUT_SVG = ROOT_DIR / "assets" / "live-telemetry.svg"
 
 # Verified baseline fallback data (never renders 0 or NaN on API failure)
 FALLBACK_GITHUB = {
-    "contributions": "358+",
-    "public_repos": "18",
-    "total_stars": "12",
+    "contributions": "359",
+    "repos": "12",
+    "repo_label": "PUBLIC REPOS",
+    "active_days": "93",
     "languages": [
-        ("Python", 42.0),
-        ("TypeScript", 28.0),
-        ("C++", 18.0),
-        ("JavaScript", 12.0),
+        ("Python", 35),
+        ("TypeScript", 32),
+        ("JavaScript", 21),
+        ("Other", 12),
     ],
 }
 
@@ -79,6 +81,41 @@ def http_json(
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_public_contributions() -> tuple[str, str]:
+    """Fetch public profile contribution calendar HTML for unauthenticated runs."""
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{USERNAME}/contributions",
+            headers={"User-Agent": "Code-with-Prabhjot-Profile-Telemetry/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            page = resp.read().decode("utf-8", errors="replace")
+
+        contrib_match = re.search(
+            r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year",
+            page,
+        )
+        contrib_str = (
+            contrib_match.group(1) if contrib_match else FALLBACK_GITHUB["contributions"]
+        )
+
+        pairs = re.findall(
+            r'data-date="([^"]+)"[^>]*data-level="([0-4])"|'
+            r'data-level="([0-4])"[^>]*data-date="([^"]+)"',
+            page,
+        )
+        days = sorted((d1 or d2, l1 or l2) for d1, l1, l2, d2 in pairs)
+        if days:
+            active_days = sum(1 for _, level in days[-365:] if level != "0")
+            active_str = str(active_days)
+        else:
+            active_str = FALLBACK_GITHUB["active_days"]
+
+        return contrib_str, active_str
+    except Exception:
+        return FALLBACK_GITHUB["contributions"], FALLBACK_GITHUB["active_days"]
+
+
 def fetch_github_graphql(token: str) -> dict | None:
     query = """
     query($login: String!) {
@@ -86,18 +123,23 @@ def fetch_github_graphql(token: str) -> dict | None:
         contributionsCollection {
           contributionCalendar {
             totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+              }
+            }
           }
         }
         repositories(
           first: 100
           ownerAffiliations: OWNER
           isFork: false
-          privacy: PUBLIC
           orderBy: { field: UPDATED_AT, direction: DESC }
         ) {
           totalCount
           nodes {
-            stargazerCount
+            name
+            isPrivate
             languages(first: 8, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
@@ -121,24 +163,49 @@ def fetch_github_graphql(token: str) -> dict | None:
         if not user:
             return None
 
-        total_contrib = (
+        calendar = (
             user.get("contributionsCollection", {})
             .get("contributionCalendar", {})
-            .get("totalContributions")
         )
-        repos_data = user.get("repositories", {})
-        public_repos = repos_data.get("totalCount")
-        nodes = repos_data.get("nodes") or []
+        total_contrib = calendar.get("totalContributions")
+        weeks = calendar.get("weeks") or []
+        all_days = [
+            day
+            for week in weeks
+            for day in (week.get("contributionDays") or [])
+        ]
+        if all_days:
+            active_days = sum(
+                1
+                for day in all_days[-365:]
+                if int(day.get("contributionCount") or 0) > 0
+            )
+            active_days_str = str(active_days)
+        else:
+            active_days_str = FALLBACK_GITHUB["active_days"]
 
-        total_stars = sum(int(r.get("stargazerCount") or 0) for r in nodes)
+        repos_data = user.get("repositories", {})
+        repos_count = repos_data.get("totalCount")
+        nodes = repos_data.get("nodes") or []
+        has_private = any(bool(r.get("isPrivate")) for r in nodes)
 
         lang_bytes: dict[str, int] = {}
         for repo in nodes:
+            if (repo.get("name") or "").lower() == USERNAME.lower():
+                continue
             for edge in (repo.get("languages") or {}).get("edges") or []:
                 name = (edge.get("node") or {}).get("name")
                 size = int(edge.get("size") or 0)
                 if name and size > 0:
                     lang_bytes[name] = lang_bytes.get(name, 0) + size
+
+        if not lang_bytes:
+            for repo in nodes:
+                for edge in (repo.get("languages") or {}).get("edges") or []:
+                    name = (edge.get("node") or {}).get("name")
+                    size = int(edge.get("size") or 0)
+                    if name and size > 0:
+                        lang_bytes[name] = lang_bytes.get(name, 0) + size
 
         languages = normalize_languages(lang_bytes)
         if not total_contrib or total_contrib <= 0:
@@ -148,8 +215,9 @@ def fetch_github_graphql(token: str) -> dict | None:
 
         return {
             "contributions": total_contrib_str,
-            "public_repos": str(int(public_repos)) if public_repos is not None else FALLBACK_GITHUB["public_repos"],
-            "total_stars": str(total_stars),
+            "repos": str(int(repos_count)) if repos_count is not None else FALLBACK_GITHUB["repos"],
+            "repo_label": "REPOSITORIES" if has_private else "PUBLIC REPOS",
+            "active_days": active_days_str,
             "languages": languages or FALLBACK_GITHUB["languages"],
         }
     except Exception:
@@ -167,10 +235,13 @@ def fetch_github_rest() -> dict | None:
 
         non_fork = [r for r in repos if not r.get("fork")]
         public_repos = user.get("public_repos", len(non_fork))
-        total_stars = sum(int(r.get("stargazers_count") or 0) for r in non_fork)
+        contrib_str, active_days_str = fetch_public_contributions()
 
         lang_bytes: dict[str, int] = {}
-        for r in non_fork[:15]:
+        lang_repos = [
+            r for r in non_fork if (r.get("name") or "").lower() != USERNAME.lower()
+        ] or non_fork
+        for r in lang_repos[:30]:
             langs_url = r.get("languages_url")
             fetched = False
             if langs_url:
@@ -191,45 +262,40 @@ def fetch_github_rest() -> dict | None:
 
         languages = normalize_languages(lang_bytes)
         return {
-            "contributions": FALLBACK_GITHUB["contributions"],
-            "public_repos": str(int(public_repos)),
-            "total_stars": str(total_stars),
+            "contributions": contrib_str,
+            "repos": str(int(public_repos)),
+            "repo_label": "PUBLIC REPOS",
+            "active_days": active_days_str,
             "languages": languages or FALLBACK_GITHUB["languages"],
         }
     except Exception:
         return None
 
 
-def normalize_languages(lang_bytes: dict[str, int]) -> list[tuple[str, float]]:
+def normalize_languages(lang_bytes: dict[str, int]) -> list[tuple[str, int]]:
+    """Compute top 3 languages + Other using the largest-remainder method (sum == 100)."""
     total = sum(lang_bytes.values())
     if total <= 0:
         return []
-    sorted_langs = sorted(lang_bytes.items(), key=lambda item: item[1], reverse=True)
-    top = sorted_langs[:3]
+    sorted_langs = sorted(lang_bytes.items(), key=lambda item: (-item[1], item[0]))
+    buckets: list[tuple[str, int]] = list(sorted_langs[:3])
     rest = sum(val for _, val in sorted_langs[3:])
+    if rest > 0:
+        buckets.append(("Other", rest))
 
-    result: list[tuple[str, float]] = []
-    for name, val in top:
-        pct = round((val / total) * 100, 1)
-        if pct >= 1.0:
-            result.append((name, pct))
+    floors: list[int] = []
+    remainders: list[tuple[int, int]] = []
+    for idx, (_, val) in enumerate(buckets):
+        scaled = val * 100
+        floors.append(scaled // total)
+        remainders.append((scaled % total, idx))
 
-    if rest > 0 and len(sorted_langs) > 3:
-        used = sum(p for _, p in result)
-        other_pct = round(max(0.0, 100.0 - used), 1)
-        if other_pct >= 1.0:
-            if len(sorted_langs) == 4:
-                result.append((sorted_langs[3][0], other_pct))
-            else:
-                result.append(("Other", other_pct))
+    deficit = 100 - sum(floors)
+    remainders.sort(key=lambda item: (-item[0], item[1]))
+    for _, idx in remainders[:deficit]:
+        floors[idx] += 1
 
-    # Re-normalize sum to exactly 100.0%
-    if result:
-        current_sum = sum(p for _, p in result)
-        diff = round(100.0 - current_sum, 1)
-        name0, pct0 = result[0]
-        result[0] = (name0, round(pct0 + diff, 1))
-    return result
+    return [(name, pct) for (name, _), pct in zip(buckets, floors) if pct > 0]
 
 
 def fetch_leetcode() -> dict:
@@ -314,7 +380,7 @@ def build_svg(gh: dict, lc: dict) -> str:
         x_cursor += seg_w
 
         safe_name = html.escape(name)
-        pct_str = f"{round(pct)}%"
+        pct_str = f"{int(pct)}%"
         label_text = f"{safe_name} {pct_str}"
         legend_svg.append(
             f'<circle cx="{legend_x + 4:.1f}" cy="154" r="3.5" fill="{color}"/>'
@@ -322,15 +388,16 @@ def build_svg(gh: dict, lc: dict) -> str:
         )
         legend_x += 20 + len(label_text) * 5.8
 
-    # LeetCode bar widths (track width = 188px)
-    track_w = 188.0
+    # LeetCode bar widths (track width = 152px, leaving >= 24px gap before right-aligned counts)
+    track_w = 152.0
     easy_w = max(8.0, min(track_w, (lc["easy"] / max(lc["easy_total"], 1)) * track_w))
     med_w = max(8.0, min(track_w, (lc["medium"] / max(lc["medium_total"], 1)) * track_w))
     hard_w = max(8.0, min(track_w, (lc["hard"] / max(lc["hard_total"], 1)) * track_w))
 
     contrib_str = html.escape(str(gh["contributions"]))
-    repos_str = html.escape(str(gh["public_repos"]))
-    stars_str = html.escape(str(gh["total_stars"]))
+    repos_str = html.escape(str(gh["repos"]))
+    repo_label_str = html.escape(str(gh.get("repo_label", "REPOSITORIES")))
+    active_days_str = html.escape(str(gh["active_days"]))
     lc_total_str = html.escape(str(lc["total_display"]))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 185" width="900" height="185" role="img" aria-label="Live GitHub and LeetCode Engineering Telemetry">
@@ -376,12 +443,12 @@ def build_svg(gh: dict, lc: dict) -> str:
       <text x="12" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">{contrib_str}</text>
 
       <rect x="137" y="0" width="128" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-      <text x="149" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">PUBLIC REPOS</text>
+      <text x="149" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">{repo_label_str}</text>
       <text x="149" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">{repos_str}</text>
 
       <rect x="274" y="0" width="128" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-      <text x="286" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">TOTAL STARS</text>
-      <text x="286" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">{stars_str}</text>
+      <text x="286" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">ACTIVE DAYS</text>
+      <text x="286" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">{active_days_str}</text>
     </g>
 
     <!-- Language Breakdown -->
@@ -416,21 +483,21 @@ def build_svg(gh: dict, lc: dict) -> str:
     <g transform="translate(610, 54)">
       <!-- Easy -->
       <text x="0" y="11" class="mono" font-size="10.5" font-weight="600" fill="#475569">Easy</text>
-      <text x="266" y="11" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#059669">{lc["easy"]}</text>
-      <rect x="64" y="3" width="188" height="8" rx="4" fill="#F1F5F9"/>
+      <rect x="64" y="3" width="152" height="8" rx="4" fill="#F1F5F9"/>
       <rect x="64" y="3" width="{easy_w:.1f}" height="8" rx="4" fill="#10B981"/>
+      <text x="266" y="11" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#059669">{lc["easy"]}</text>
 
       <!-- Medium -->
       <text x="0" y="42" class="mono" font-size="10.5" font-weight="600" fill="#475569">Medium</text>
-      <text x="266" y="42" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#D97706">{lc["medium"]}</text>
-      <rect x="64" y="34" width="188" height="8" rx="4" fill="#F1F5F9"/>
+      <rect x="64" y="34" width="152" height="8" rx="4" fill="#F1F5F9"/>
       <rect x="64" y="34" width="{med_w:.1f}" height="8" rx="4" fill="#F59E0B"/>
+      <text x="266" y="42" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#D97706">{lc["medium"]}</text>
 
       <!-- Hard -->
       <text x="0" y="73" class="mono" font-size="10.5" font-weight="600" fill="#475569">Hard</text>
-      <text x="266" y="73" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#4F46E5">{lc["hard"]}</text>
-      <rect x="64" y="65" width="188" height="8" rx="4" fill="#F1F5F9"/>
+      <rect x="64" y="65" width="152" height="8" rx="4" fill="#F1F5F9"/>
       <rect x="64" y="65" width="{hard_w:.1f}" height="8" rx="4" fill="#4F46E5"/>
+      <text x="266" y="73" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#4F46E5">{lc["hard"]}</text>
     </g>
 
     <!-- Bottom Meta Line -->

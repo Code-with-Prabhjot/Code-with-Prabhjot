@@ -2,7 +2,7 @@ name: Update Live Profile Telemetry
 
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 */6 * * *"
   push:
     branches:
       - main
@@ -28,7 +28,7 @@ jobs:
 
       - name: Generate live telemetry SVG
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python scripts/update_metrics.py
 
       - name: Commit updated telemetry SVG if changed

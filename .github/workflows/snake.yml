@@ -2,7 +2,7 @@ name: Generate Light-Mode Contribution Snake
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "15 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,8 @@ jobs:
 
       - name: Generate light-mode snake SVG
         uses: Platane/snk/svg-only@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |

@@ -9,38 +9,18 @@
   <a href="mailto:prabhjotsingh.swe@gmail.com"><img src="./assets/btn-email.svg" height="36" alt="Email" /></a>
 </p>
 
-I am a second-year Computer Science & Engineering student at RV College of Engineering (RVCE), Bengaluru (9.85 CGPA). I design and ship backend services, full-stack web architectures, and applied AI systems—focusing on low-latency APIs, AST-driven context pruning, and high-concurrency databases. Outside systems work, I solve algorithmic problems in C++ (500+ solved on LeetCode, Top 0.9% globally).
+Second-year Computer Science student at RVCE, Bengaluru, building backend services, full-stack web apps, and applied AI tools. Focused on low-latency APIs, AST-driven context pruning, high-concurrency databases, and algorithmic problem-solving in C++.
 
 ---
 
 ### Featured Systems
 
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/Code-with-Prabhjot/aegis-zero">
-        <img src="./assets/card-aegis.svg" width="100%" alt="AEGIS-0 — Zero-trust AI coding agent" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/Code-with-Prabhjot/apexmarket">
-        <img src="./assets/card-apexmarket.svg" width="100%" alt="ApexMarket — Agentic batch inference router" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/Code-with-Prabhjot/IEEE-TechFest-Backend">
-        <img src="./assets/card-nexus.svg" width="100%" alt="Nexus Event Portal — High-concurrency registration & QR check-in" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/Code-with-Prabhjot/resume-analyzer-backend">
-        <img src="./assets/card-resume-analyser.svg" width="100%" alt="AI Resume Analyser — Automated resume screening & roadmap engine" />
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/Code-with-Prabhjot/aegis-zero"><img src="./assets/card-aegis.svg" width="49%" alt="AEGIS-0 — Zero-trust AI coding agent" /></a>&nbsp;<a href="https://github.com/Code-with-Prabhjot/apexmarket"><img src="./assets/card-apexmarket.svg" width="49%" alt="ApexMarket — Agentic batch inference router" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Code-with-Prabhjot/IEEE-TechFest-Backend"><img src="./assets/card-nexus.svg" width="49%" alt="Nexus Event Portal — High-concurrency registration & QR check-in" /></a>&nbsp;<a href="https://github.com/Code-with-Prabhjot/resume-analyzer-backend"><img src="./assets/card-resume-analyser.svg" width="49%" alt="AI Resume Analyser — Automated resume screening & roadmap engine" /></a>
+</p>
 
 ---
 
