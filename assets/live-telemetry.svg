@@ -38,11 +38,11 @@
     <g transform="translate(24, 50)">
       <rect x="0" y="0" width="128" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
       <text x="12" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">CONTRIBUTIONS</text>
-      <text x="12" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">359</text>
+      <text x="12" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">360</text>
 
       <rect x="137" y="0" width="128" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-      <text x="149" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">PUBLIC REPOS</text>
-      <text x="149" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">12</text>
+      <text x="149" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">REPOSITORIES</text>
+      <text x="149" y="42" class="sans" font-size="20" font-weight="800" fill="#0F172A">16</text>
 
       <rect x="274" y="0" width="128" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
       <text x="286" y="18" class="mono" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#64748B">ACTIVE DAYS</text>
@@ -53,10 +53,10 @@
     <text x="24" y="124" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.05em" fill="#64748B">LANGUAGE BREAKDOWN</text>
     <g transform="translate(24, 132)" clip-path="url(#lang-bar-clip)">
       <rect x="0" y="0" width="402" height="8" rx="4" fill="#F1F5F9"/>
-      <rect x="0.00" y="0" width="140.70" height="8" fill="#4F46E5"/><rect x="140.70" y="0" width="128.64" height="8" fill="#0284C7"/><rect x="269.34" y="0" width="84.42" height="8" fill="#D97706"/><rect x="353.76" y="0" width="48.24" height="8" fill="#94A3B8"/>
+      <rect x="0.00" y="0" width="152.76" height="8" fill="#4F46E5"/><rect x="152.76" y="0" width="112.56" height="8" fill="#0284C7"/><rect x="265.32" y="0" width="76.38" height="8" fill="#D97706"/><rect x="341.70" y="0" width="60.30" height="8" fill="#94A3B8"/>
     </g>
     <g>
-      <circle cx="28.0" cy="154" r="3.5" fill="#4F46E5"/><text x="35.0" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">Python 35%</text><circle cx="106.0" cy="154" r="3.5" fill="#0284C7"/><text x="113.0" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">TypeScript 32%</text><circle cx="207.2" cy="154" r="3.5" fill="#D97706"/><text x="214.2" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">JavaScript 21%</text><circle cx="308.4" cy="154" r="3.5" fill="#94A3B8"/><text x="315.4" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">Other 12%</text>
+      <circle cx="28.0" cy="154" r="3.5" fill="#4F46E5"/><text x="35.0" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">Python 38%</text><circle cx="106.0" cy="154" r="3.5" fill="#0284C7"/><text x="113.0" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">TypeScript 28%</text><circle cx="207.2" cy="154" r="3.5" fill="#D97706"/><text x="214.2" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">JavaScript 19%</text><circle cx="308.4" cy="154" r="3.5" fill="#94A3B8"/><text x="315.4" y="157.5" class="mono" font-size="9.5" font-weight="500" fill="#475569">Other 15%</text>
     </g>
   </g>
 
