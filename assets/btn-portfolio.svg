@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 36" width="132" height="36" role="img" aria-label="Portfolio">
+  <title>Portfolio — prabhjot-dev.vercel.app</title>
+  <rect x="0.5" y="0.5" width="131" height="35" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="19" cy="18" r="6" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+  <ellipse cx="19" cy="18" rx="2.6" ry="6" fill="none" stroke="#2563EB" stroke-width="1.2"/>
+  <line x1="13" y1="18" x2="25" y2="18" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="33" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Portfolio</text>
+  <text x="108" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#2563EB">↗</text>
+</svg>

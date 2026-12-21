@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 215" width="900" height="215" role="img" aria-label="Engineering Tech Stack Bento Grid">
+  <title>Engineering Stack — Languages, Frontend, Backend &amp; APIs, AI &amp; Systems, Data &amp; Infra</title>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0.5" y="0.5" width="899" height="214" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ROW 1 (3 Bento Cards: width=281 each, y=16, height=86) -->
+  <!-- Card 1: Languages (x=16) -->
+  <g transform="translate(16, 16)">
+    <rect x="0" y="0" width="281" height="86" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="18" cy="18" r="3.5" fill="#2563EB"/>
+    <text x="28" y="21.5" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">LANGUAGES</text>
+
+    <!-- Row 1 pills -->
+    <rect x="14" y="32" width="40" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="34" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">C++</text>
+
+    <rect x="60" y="32" width="56" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="88" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Python</text>
+
+    <rect x="122" y="32" width="82" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="163" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">TypeScript</text>
+
+    <!-- Row 2 pills -->
+    <rect x="14" y="57" width="82" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="55" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">JavaScript</text>
+
+    <rect x="102" y="57" width="38" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="121" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">SQL</text>
+  </g>
+
+  <!-- Card 2: Frontend (x=309.5) -->
+  <g transform="translate(309.5, 16)">
+    <rect x="0" y="0" width="281" height="86" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="18" cy="18" r="3.5" fill="#4F46E5"/>
+    <text x="28" y="21.5" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">FRONTEND</text>
+
+    <!-- Row 1 pills -->
+    <rect x="14" y="32" width="50" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="39" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">React</text>
+
+    <rect x="70" y="32" width="62" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="101" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Next.js</text>
+
+    <rect x="138" y="32" width="96" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="186" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Tailwind CSS</text>
+
+    <!-- Row 2 pills -->
+    <rect x="14" y="57" width="102" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="65" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Framer Motion</text>
+
+    <rect x="122" y="57" width="50" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="147" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">HTML5</text>
+
+    <rect x="178" y="57" width="44" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="200" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">CSS3</text>
+  </g>
+
+  <!-- Card 3: Backend & APIs (x=603) -->
+  <g transform="translate(603, 16)">
+    <rect x="0" y="0" width="281" height="86" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="18" cy="18" r="3.5" fill="#10B981"/>
+    <text x="28" y="21.5" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">BACKEND &amp; APIS</text>
+
+    <!-- Row 1 pills -->
+    <rect x="14" y="32" width="60" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="44" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Node.js</text>
+
+    <rect x="79" y="32" width="80" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="119" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Express.js</text>
+
+    <rect x="164" y="32" width="60" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="194" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">FastAPI</text>
+
+    <rect x="229" y="32" width="42" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="250" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Flask</text>
+
+    <!-- Row 2 pills -->
+    <rect x="14" y="57" width="76" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="52" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">REST APIs</text>
+
+    <rect x="96" y="57" width="82" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="137" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">WebSockets</text>
+
+    <rect x="184" y="57" width="82" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="225" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">JWT / RBAC</text>
+  </g>
+
+  <!-- ROW 2 (2 Wide Bento Cards: width=428 each, y=114, height=85) -->
+  <!-- Card 4: AI & Systems (x=16) -->
+  <g transform="translate(16, 114)">
+    <rect x="0" y="0" width="428" height="85" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="18" cy="18" r="3.5" fill="#4F46E5"/>
+    <text x="28" y="21.5" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">AI &amp; SYSTEMS</text>
+
+    <!-- Row 1 pills -->
+    <rect x="14" y="32" width="134" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="81" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Agentic Workflows</text>
+
+    <rect x="155" y="32" width="180" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="245" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">AST Call-Graph Analysis</text>
+
+    <!-- Row 2 pills -->
+    <rect x="14" y="57" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="61" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">NLP (spaCy)</text>
+
+    <rect x="115" y="57" width="186" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="208" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">OCR (Tesseract, PyMuPDF)</text>
+  </g>
+
+  <!-- Card 5: Data & Infra (x=456) -->
+  <g transform="translate(456, 114)">
+    <rect x="0" y="0" width="428" height="85" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="18" cy="18" r="3.5" fill="#2563EB"/>
+    <text x="28" y="21.5" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">DATA &amp; INFRA</text>
+
+    <!-- Row 1 pills -->
+    <rect x="14" y="32" width="82" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="55" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">PostgreSQL</text>
+
+    <rect x="102" y="32" width="68" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="136" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">MongoDB</text>
+
+    <rect x="176" y="32" width="56" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="204" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">SQLite</text>
+
+    <rect x="238" y="32" width="86" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="281" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Prisma ORM</text>
+
+    <rect x="330" y="32" width="74" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="367" y="45.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Supabase</text>
+
+    <!-- Row 2 pills -->
+    <rect x="14" y="57" width="58" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="43" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Docker</text>
+
+    <rect x="78" y="57" width="40" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="98" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Git</text>
+
+    <rect x="124" y="57" width="58" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="153" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Vercel</text>
+
+    <rect x="188" y="57" width="58" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="217" y="70.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#1E293B">Render</text>
+  </g>
+</svg>

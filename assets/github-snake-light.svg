@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" width="900" height="130" role="img" aria-label="GitHub Contribution Snake Placeholder">
+  <title>Contribution Graph — Run snake.yml in GitHub Actions to generate live snake</title>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes snakeSlide {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(0px); }
+    }
+    .snake-head {
+      animation: snakeSlide 3s ease-in-out infinite;
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="129" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0F172A">CONTRIBUTION GRAPH</text>
+  <text x="876" y="28" text-anchor="end" class="mono" font-size="10" fill="#64748B">Awaiting first snake.yml Actions run</text>
+  <g transform="translate(24, 42)">
+    <rect x="0" y="0" width="852" height="68" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <g transform="translate(18, 12)">
+      <rect x="0" y="0" width="10" height="10" rx="2" fill="#F1F5F9"/>
+      <rect x="16" y="0" width="10" height="10" rx="2" fill="#BFDBFE"/>
+      <rect x="32" y="0" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="48" y="0" width="10" height="10" rx="2" fill="#2563EB"/>
+      <rect x="64" y="0" width="10" height="10" rx="2" fill="#1E3A8A"/>
+      <rect x="80" y="0" width="10" height="10" rx="2" fill="#BFDBFE"/>
+      <rect x="96" y="0" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="112" y="0" width="10" height="10" rx="2" fill="#F1F5F9"/>
+      <rect x="0" y="16" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="16" y="16" width="10" height="10" rx="2" fill="#2563EB"/>
+      <rect x="32" y="16" width="10" height="10" rx="2" fill="#F1F5F9"/>
+      <rect x="48" y="16" width="10" height="10" rx="2" fill="#BFDBFE"/>
+      <rect x="64" y="16" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="80" y="16" width="10" height="10" rx="2" fill="#2563EB"/>
+      <rect x="96" y="16" width="10" height="10" rx="2" fill="#1E3A8A"/>
+      <rect x="112" y="16" width="10" height="10" rx="2" fill="#BFDBFE"/>
+      <rect x="0" y="32" width="10" height="10" rx="2" fill="#F1F5F9"/>
+      <rect x="16" y="32" width="10" height="10" rx="2" fill="#BFDBFE"/>
+      <rect x="32" y="32" width="10" height="10" rx="2" fill="#2563EB"/>
+      <rect x="48" y="32" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="64" y="32" width="10" height="10" rx="2" fill="#F1F5F9"/>
+      <rect x="80" y="32" width="10" height="10" rx="2" fill="#60A5FA"/>
+      <rect x="96" y="32" width="10" height="10" rx="2" fill="#2563EB"/>
+      <rect x="112" y="32" width="10" height="10" rx="2" fill="#0F172A" class="snake-head"/>
+    </g>
+    <text x="176" y="38" class="mono" font-size="11" fill="#475569">Run Actions → Generate Light-Mode Contribution Snake to populate live cobalt grid.</text>
+  </g>
+</svg>

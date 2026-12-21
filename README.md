@@ -1,33 +1,67 @@
-# Hi there, I'm Prabhjot Singh 💻
+<p align="center">
+  <img src="./assets/hero-banner.svg" width="900" alt="Prabhjot Singh — Backend Systems, Full-Stack & Applied AI Engineering" />
+</p>
 
-*Second-Year CS Student at RVCE | Backend Systems | Data Structures & Algorithms*
+<p align="center">
+  <a href="https://prabhjot-dev.vercel.app"><img src="./assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/prabhjot-singh-88a6833b6"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://leetcode.com/u/Code-with-Prabhjot/"><img src="./assets/btn-leetcode.svg" height="36" alt="LeetCode" /></a>&nbsp;
+  <a href="mailto:prabhjotsingh.swe@gmail.com"><img src="./assets/btn-email.svg" height="36" alt="Email" /></a>
+</p>
 
-I am a Computer Science student at RV College of Engineering (RVCE), driven by a commitment to problem-solving and technical excellence. I focus on architecting robust backend systems, automating data pipelines, and building a deep conceptual understanding of Data Structures and Algorithms through practical C++ and OOP principles. 
+I am a second-year Computer Science & Engineering student at RV College of Engineering (RVCE), Bengaluru (9.85 CGPA). I design and ship backend services, full-stack web architectures, and applied AI systems—focusing on low-latency APIs, AST-driven context pruning, and high-concurrency databases. Outside systems work, I solve algorithmic problems in C++ (500+ solved on LeetCode, Top 0.9% globally).
 
-### ⚙️ Core Engineering Stack
-- **Languages:** C++, Python, SQL
-- **Backend Frameworks:** Flask, REST APIs
-- **Data & AI:** spaCy (NLP), Scikit-learn, Custom Web Scraping
-- **DevOps & Infra:** Docker, Git/GitHub, Gunicorn, Render
-- **Core Fundamentals:** Data Structures & Algorithms, Object-Oriented Design
+---
 
-### 🧠 Problem Solving & DSA
-I am highly dedicated to continuous algorithmic optimization and competitive programming. 
-- **LeetCode:** 490+ problems solved with a 250+ day active coding streak.
-- **Focus Areas:** Advanced data structures, optimized time/space complexity, and practical OOP implementation in C++.
-- **Community:** Active member of the Coding Club at RVCE.
+### Featured Systems
 
-### 🚀 Featured System Architecture
-**[AI Resume Matcher & Dynamic Roadmap Engine](https://github.com/Code-with-Prabhjot/resume-analyzer-backend)**
-- *The Engine:* Built a Python/Flask NLP backend that mathematically scores resumes against Job Descriptions using Cosine Similarity and TF-IDF vectors.
-- *The Data Pipeline:* Engineered a custom 5-tier cascading web scraper to bypass API rate limits and dynamically pull university-grade research papers and MOOCs from OpenAlex and arXiv.
-- *The Infrastructure:* Containerized the entire NLP application using Docker, configuring system-level Linux dependencies (Tesseract-OCR, Poppler) and deployed it as a live web service.
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/Code-with-Prabhjot/aegis-zero">
+        <img src="./assets/card-aegis.svg" width="100%" alt="AEGIS-0 — Zero-trust AI coding agent" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/Code-with-Prabhjot/apexmarket">
+        <img src="./assets/card-apexmarket.svg" width="100%" alt="ApexMarket — Agentic batch inference router" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/Code-with-Prabhjot/IEEE-TechFest-Backend">
+        <img src="./assets/card-nexus.svg" width="100%" alt="Nexus Event Portal — High-concurrency registration & QR check-in" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/Code-with-Prabhjot/resume-analyzer-backend">
+        <img src="./assets/card-resume-analyser.svg" width="100%" alt="AI Resume Analyser — Automated resume screening & roadmap engine" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-**[Nexus Event Registration Portal](https://github.com/Code-with-Prabhjot/IEEE-TechFest-Backend)**
-- *The Architecture:* Built a full-stack, high-concurrency Single Page Application featuring distinct role-based JWT authentication for students and gate volunteers.
-- *The Database:* Engineered a robust PostgreSQL and Prisma ORM backend, processing simulated 2,000 requests-per-minute traffic spikes with zero database locks.
-- *The Integration:* Eliminated physical gate check-in bottlenecks by embedding the html5-qrcode library directly into the organizer dashboard for real-time, hardware-based ticket validation.
+---
 
-### 📫 Let's Connect (and talk code)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prabhjot-singh-88a683366)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Code-with-Prabhjot/)
+### Engineering Stack
+
+<p align="center">
+  <img src="./assets/tech-stack.svg" width="900" alt="Engineering Tech Stack" />
+</p>
+
+---
+
+### Live Telemetry
+
+<p align="center">
+  <img src="./assets/live-telemetry.svg" width="900" alt="Live GitHub & LeetCode Telemetry" />
+</p>
+
+---
+
+### Contribution Graph
+
+<p align="center">
+  <img src="./assets/github-snake-light.svg" width="900" alt="GitHub Contribution Snake" />
+</p>

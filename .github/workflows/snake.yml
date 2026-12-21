@@ -1,0 +1,35 @@
+name: Generate Light-Mode Contribution Snake
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate light-mode snake SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/github-snake-light.svg?palette=github-light&color_dots=#f1f5f9,#bfdbfe,#60a5fa,#2563eb,#1e3a8a&color_snake=#0f172a
+
+      - name: Commit snake SVG if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/github-snake-light.svg)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/github-snake-light.svg
+            git commit -m "chore: update light-mode contribution snake"
+            git push
+          else
+            echo "No snake changes detected."
+          fi

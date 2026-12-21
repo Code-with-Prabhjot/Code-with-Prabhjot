@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 195" width="440" height="195" role="img" aria-label="AI Resume Analyser — NLP / OCR">
+  <title>AI Resume Analyser — Automated resume screening &amp; roadmap engine</title>
+  <defs>
+    <pattern id="dot-resume" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#CBD5E1" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes docSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.9; }
+      50% { transform: translateY(18px); opacity: 0.9; }
+    }
+    .doc-beam {
+      animation: docSweep 2.8s ease-in-out infinite;
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="439" height="194" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="315" y="1" width="124" height="72" rx="14" fill="url(#dot-resume)"/>
+
+  <!-- Top Row -->
+  <rect x="22" y="18" width="80" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="62" y="32.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#4F46E5">NLP / OCR</text>
+
+  <rect x="110" y="18" width="102" height="22" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="161" y="32.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#059669">1,700+ terms</text>
+
+  <!-- Mini Animated Document OCR Sweep -->
+  <g transform="translate(364, 15)">
+    <rect x="0" y="0" width="54" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="15" y="6" width="24" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="19" y1="12" x2="34" y2="12" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19" y1="17" x2="35" y2="17" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19" y1="22" x2="31" y2="22" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19" y1="27" x2="35" y2="27" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="13" y="9" width="28" height="3" rx="1.5" fill="#4F46E5" opacity="0.75" class="doc-beam"/>
+  </g>
+
+  <!-- Title -->
+  <text x="22" y="68" class="sans" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#0F172A">AI Resume Analyser</text>
+  <text x="195" y="67.5" class="sans" font-size="15" font-weight="600" fill="#64748B">↗</text>
+
+  <!-- Description -->
+  <text x="22" y="92" class="sans" font-size="12.2" fill="#475569">Automated resume screening and learning roadmap engine</text>
+  <text x="22" y="110" class="sans" font-size="12.2" fill="#475569">mapping skill gaps across 1,700+ engineering terms with</text>
+  <text x="22" y="128" class="sans" font-size="12.2" fill="#475569">80% faster batch OCR processing.</text>
+
+  <!-- Divider -->
+  <line x1="22" y1="146" x2="418" y2="146" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Stack Pills -->
+  <g>
+    <rect x="22" y="157" width="56" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="50" y="171.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#334155">Python</text>
+
+    <rect x="85" y="157" width="50" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="110" y="171.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#334155">Flask</text>
+
+    <rect x="142" y="157" width="54" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="169" y="171.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#334155">spaCy</text>
+
+    <rect x="203" y="157" width="56" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="231" y="171.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#334155">Docker</text>
+  </g>
+</svg>
