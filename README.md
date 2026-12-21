@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://prabhjot-dev.vercel.app"><img src="./assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/prabhjot-singh-88a6833b6"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/prabhjot-singh-88a683366"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>&nbsp;
   <a href="https://leetcode.com/u/Code-with-Prabhjot/"><img src="./assets/btn-leetcode.svg" height="36" alt="LeetCode" /></a>&nbsp;
   <a href="mailto:prabhjotsingh.swe@gmail.com"><img src="./assets/btn-email.svg" height="36" alt="Email" /></a>
 </p>
